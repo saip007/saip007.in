@@ -1,0 +1,84 @@
+
+---
+import "../../styles/global.css";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort(
+    (a, b) =>
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  );
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#F5F2EB" />
+    <title>Writing — Sai Prashanth</title>
+    <meta
+      name="description"
+      content="Writing and notes by Sai Prashanth on software, engineering, and technology."
+    />
+  </head>
+
+  <body class="min-h-screen bg-canvas text-ink antialiased">
+    <main class="mx-auto flex min-h-screen w-full max-w-[680px] flex-col px-6 py-12 sm:px-8 sm:py-20">
+      <header class="mb-16 flex items-center justify-between">
+        <a
+          href="/"
+          class="font-serif text-lg text-ink transition-colors hover:text-heritage"
+        >
+          Sai Prashanth.
+        </a>
+        <span class="text-sm text-ink-muted">Writing</span>
+      </header>
+
+      <section class="flex-1">
+        <h1 class="font-serif text-4xl tracking-tight sm:text-5xl">
+          Writing.
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-8 text-ink-secondary">
+          Notes, ideas, and things I've learned along the way.
+        </p>
+
+        <div class="mt-12 border-t border-rule">
+          {posts.length > 0 ? (
+            posts.map((post) => (
+              <article class="border-b border-rule py-6">
+                <time class="font-mono text-xs text-ink-muted">
+                  {post.data.pubDate.toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </time>
+
+                <h2 class="mt-2 font-serif text-2xl text-ink">
+                  {post.data.title}
+                </h2>
+
+                <p class="mt-2 text-sm leading-7 text-ink-secondary">
+                  {post.data.description}
+                </p>
+              </article>
+            ))
+          ) : (
+            <p class="py-6 font-mono text-xs text-ink-muted">
+              No posts yet.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <footer class="mt-16 border-t border-rule pt-6">
+        <p class="font-mono text-xs text-ink-muted">
+          © 2026 Sai Prashanth
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
